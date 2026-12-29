@@ -22,20 +22,37 @@
   const services = [...document.querySelectorAll('.service')].map((el) => ({
     id: el.id, button: el.querySelector('button'), panel: el.querySelector('.panel'),
   }));
-  const show = (chosen) => services.forEach((s) => {
-    s.button.setAttribute('aria-expanded', String(s === chosen));
-    s.panel.hidden = s !== chosen;
-  });
   const isOpen = (s) => !s.panel.hidden;
+  const box = document.querySelector('.services');
+  const folder = box.appendChild(document.createElement('div'));
+  folder.className = 'folder';
+  // Fit the folder around the open tab. The first tab sits on the panel's edge.
+  const placeFolder = () => {
+    const open = services.find(isOpen);
+    if (!open || !wide.matches) return;
+    const left = open === services[0] ? 0 : open.button.parentElement.offsetLeft + 11;
+    const right = open.button.parentElement.offsetLeft + open.button.offsetWidth - 11;
+    box.style.setProperty('--x', left + 'px');
+    box.style.setProperty('--w', right - left + 'px');
+  };
+  const show = (chosen) => {
+    services.forEach((s) => {
+      s.button.setAttribute('aria-expanded', String(s === chosen));
+      s.panel.hidden = s !== chosen;
+    });
+    placeFolder();
+  };
   services.forEach((s) => s.button.addEventListener('click', () => {
     if (!isOpen(s)) {
       const before = s.button.getBoundingClientRect().top;
+      box.classList.add('glide');
       show(s);
       // Closing a panel above must not push the tapped row off screen.
       scrollBy({ top: s.button.getBoundingClientRect().top - before, behavior: 'instant' });
     } else if (!wide.matches) show(null);
   }));
   wide.addEventListener('change', () => { if (wide.matches && !services.some(isOpen)) show(services[0]); });
+  new ResizeObserver(placeFolder).observe(box);
   show(services.find((s) => '#' + s.id === location.hash) || services[0]);
 
   // Copy the email address
