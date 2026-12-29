@@ -118,14 +118,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .unsure a{color:var(--rust);font-weight:700}
 @media (min-width:900px){
   .panel{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
-  .panel img{order:0}
+  .panel img{order:0;align-self:end}
   .offer{padding:1.5rem 0 1.5rem 2.4rem}
-  .js .gets{display:none}
   .js .services{position:relative;display:grid;grid-template-columns:repeat(4,auto) 1fr;border:0;border-radius:0;background:none;overflow:visible}
   .js .service{display:contents}
   .js .service h3{grid-row:1;position:relative}
-  .js .service button{position:relative;z-index:2;display:block;min-height:0;height:42px;padding:0 27.5px;color:var(--rust);font-size:1rem;font-weight:400;line-height:45px;white-space:nowrap;border-radius:8px}
-  .js .service button small{display:none}
+  .js .service button{position:relative;z-index:2;display:grid;grid-template-columns:auto;align-content:center;gap:0;min-height:0;height:62px;padding:2px 27.5px 0;color:var(--rust);font-size:1rem;font-weight:400;line-height:1.4;white-space:nowrap;border-radius:8px}
+  .js .service button small{font-size:.9rem}
   .js .service button::after{content:none!important}
 
   /* Hover: a faint pill that floats clear of the panel's top line */
@@ -137,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   /* The open tab is a folder that glides between labels. studio.js sets --x and
      --w. Its line runs up, over, and back out into the panel. At the first tab
      it meets the panel's left edge, and the panel's corner squares off. */
-  .folder{display:block;position:absolute;z-index:1;top:0;left:var(--x);width:var(--w);height:43px;pointer-events:none;border:1px solid var(--edge);border-bottom:0;border-radius:8px 8px 0 0;background:var(--fill)}
+  .folder{display:block;position:absolute;z-index:1;top:0;left:var(--x);width:var(--w);height:63px;pointer-events:none;border:1px solid var(--edge);border-bottom:0;border-radius:8px 8px 0 0;background:var(--fill)}
   .folder::before,.folder::after{content:"";position:absolute;bottom:0;width:8px;height:8px;background:radial-gradient(circle at var(--from) 0,#0000 6.8px,var(--edge) 7.2px 7.8px,var(--fill) 8.2px)}
   .folder::before{--from:calc(100% - 8px);right:100%;width:clamp(0px,var(--x),8px)}
   .folder::after{--from:100%;left:100%}
@@ -146,7 +145,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .glide button{transition:color .2s}
 
   /* Dividers, except beside the open or hovered tab */
-  .js .service+.service h3::before{content:"";position:absolute;left:-1px;top:13px;width:1px;height:16px;background:var(--edge);transition:opacity .15s}
+  .js .service+.service h3::before{content:"";position:absolute;left:-1px;top:15px;width:1px;height:32px;background:var(--edge);transition:opacity .15s}
   .js .service:has([aria-expanded=true],button:hover) h3::before,
   .js .service:has([aria-expanded=true],button:hover)+.service h3::before{opacity:0}
 }
