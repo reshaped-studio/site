@@ -93,38 +93,62 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (min-width:760px){.ideas{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.site{grid-row:span 2}}
 
 /* Services: stacked rows on phones, folder tabs on wide screens */
-.services{border:1px solid var(--gold);border-radius:12px;background:var(--card);overflow:hidden}
-.service+.service{border-top:1px solid var(--gold)}
+.services{--edge:#d4c096;--fill:#f9f7ec;border:1px solid var(--edge);border-radius:8px;background:var(--fill);overflow:hidden}
+.service+.service{border-top:1px solid var(--edge)}
 .service h3{font:inherit;letter-spacing:0}
 .service button{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.75rem;width:100%;min-height:64px;padding:.75rem 1.1rem;border:0;background:none;text-align:left;font-weight:700;line-height:1.25}
 .service button small{font-size:.95rem;font-weight:400;color:var(--muted)}
-.js .service button::after{content:"+";width:1.75rem;height:1.75rem;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;font-weight:400}
+.js .service button::after{content:"+";width:1.75rem;height:1.75rem;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;font-weight:400}
 .js .service button[aria-expanded=true]::after{content:"–"}
 .service button:focus-visible{outline-offset:-4px}
-.panel{display:grid}
+.panel{display:grid;background:var(--fill);isolation:isolate}
 .panel img{width:100%;order:-1;mix-blend-mode:multiply}
 .offer{padding:.5rem 1.1rem 1.75rem}
-.price{font-variant-numeric:lining-nums;font-size:clamp(3.2rem,6.4vw,5.2rem);line-height:1}
-.price span{display:block;margin-bottom:.35rem;font:400 1rem/1.4 Arial,Helvetica,sans-serif;letter-spacing:0;color:var(--muted)}
+.price{font:400 clamp(4rem,9vw,5.75rem)/1 Arial,Helvetica,sans-serif;letter-spacing:-.01em}
+.price span,.price small{font-size:1rem;line-height:1.4;letter-spacing:0}
+.price span{display:block;color:var(--muted)}
+.price small{margin-left:.15rem}
 .gets{margin-top:1rem;font-size:1.15rem;line-height:1.5;max-width:36ch}
-.fit{margin-top:1.1rem;font-weight:700}
-.offer ul{margin:.3rem 0 1.5rem;display:grid;gap:.25rem}
-.offer li{position:relative;padding-left:1.15rem}
-.offer li::before{content:"";position:absolute;left:.1rem;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--rust)}
+.fit{margin-top:1.1rem;color:var(--muted);font-size:1rem}
+.offer ul{margin:.3rem 0 1.5rem;display:grid;gap:.4rem;font-size:1rem}
+.offer li{position:relative;padding-left:.9rem}
+.offer li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:currentColor}
 .unsure{margin-top:1.5rem;color:var(--muted)}
 .unsure a{color:var(--rust);font-weight:700}
 @media (min-width:900px){
   .panel{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
   .panel img{order:0}
-  .offer{padding:2.25rem 0 2.25rem 2.5rem}
-  .js .services{position:relative;display:grid;grid-template-columns:repeat(4,auto) 1fr;border:0;border-radius:0;background:none;overflow:visible}
+  .offer{padding:1.5rem 0 1.5rem 2.4rem}
+  .js .gets{display:none}
+  .js .services{display:grid;grid-template-columns:repeat(4,auto) 1fr;border:0;border-radius:0;background:none;overflow:visible}
   .js .service{display:contents}
-  .js .service h3{grid-row:1;position:relative;display:grid}
-  .js .service button{display:grid;grid-template-columns:auto;gap:.05rem;padding:.7rem 1.6rem .8rem;color:var(--rust);border:1px solid transparent;border-bottom:0;border-radius:12px 12px 0 0}
+  .js .service h3{grid-row:1;position:relative}
+  .js .service button{position:relative;z-index:1;display:block;min-height:0;height:42px;padding:0 27.5px;color:var(--rust);font-size:1rem;font-weight:400;line-height:45px;white-space:nowrap;border-radius:8px}
+  .js .service button small{display:none}
   .js .service button::after{content:none!important}
-  .js .service button:hover{background:#a63c1712}
-  .js .service button[aria-expanded=true]{z-index:1;margin-bottom:-1px;background:var(--card);border-color:var(--gold);color:var(--ink);cursor:default}
-  .js .service .panel{grid-row:2;grid-column:1/-1;border:1px solid var(--gold);border-radius:0 12px 12px 12px;background:var(--card);overflow:hidden}
+
+  /* Hover: a faint pill that floats clear of the panel's top line */
+  .js .service button::before{content:"";position:absolute;z-index:-1;inset:4px 4px 3px;border-radius:8px;transition:background-color .15s}
+  .js .service button:hover::before{background:#a63c170a}
+
+  /* Open tab: one line runs up, over, and back out into the panel */
+  .js .service button[aria-expanded=true]{color:var(--ink);cursor:default}
+  .js .service button[aria-expanded=true]::before{inset:0 11px -1px;border:1px solid var(--edge);border-bottom:0;border-radius:8px 8px 0 0;background:var(--fill);transition:none}
+  .js .service button[aria-expanded=true] span::before,
+  .js .service button[aria-expanded=true] span::after{content:"";position:absolute;z-index:-1;bottom:-1px;width:8px;height:8px;background:radial-gradient(circle at var(--from) 0,#0000 6.8px,var(--edge) 7.2px 7.8px,var(--fill) 8.2px)}
+  .js .service button[aria-expanded=true] span::before{--from:0;right:calc(100% - 12px)}
+  .js .service button[aria-expanded=true] span::after{--from:100%;left:calc(100% - 12px)}
+
+  /* The first tab shares the panel's left edge */
+  .js .service:first-child button[aria-expanded=true]::before{left:0}
+  .js .service:first-child button[aria-expanded=true] span::before{content:none}
+  .js .service .panel{grid-row:2;grid-column:1/-1;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+  .js .service:first-child .panel{border-top-left-radius:0}
+
+  /* Dividers, except beside the open or hovered tab */
+  .js .service:not(:last-child) h3::after{content:"";position:absolute;right:0;top:13px;width:1px;height:16px;background:var(--edge)}
+  .js .service:has([aria-expanded=true],button:hover) h3::after,
+  .js .service:has(+.service :is([aria-expanded=true],button:hover)) h3::after{opacity:0}
 }
 
 /* Process */

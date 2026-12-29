@@ -88,7 +88,7 @@ eleventyExcludeFromCollections: true
     </div>
   </section>
 
-  <section id="services" class="band tint">
+  <section id="services" class="band">
     <div class="wrap">
       <header class="head"><h2>Practical help, with prices up front.</h2><p>Starting prices for each kind of project. Your quote depends on what you need.</p></header>
       <div class="services">
@@ -97,7 +97,7 @@ eleventyExcludeFromCollections: true
           <h3><button type="button" id="{{ s.id }}-tab" aria-controls="{{ s.id }}-panel" aria-expanded="true"><span>{{ s.name }}</span><small>From {{ s.priceText }}</small></button></h3>
           <div class="panel" id="{{ s.id }}-panel" role="group" aria-labelledby="{{ s.id }}-tab">
             <div class="offer">
-              <p class="price"><span>Starts at</span> {{ s.priceText }}</p>
+              <p class="price"><span>Starts at</span> {{ s.priceText }}<small>/project</small></p>
               <p class="gets">{{ s.gets }}</p>
               <p class="fit">A good fit when:</p>
               <ul>{% for f in s.fits %}<li>{{ f }}</li>{% endfor %}</ul>
