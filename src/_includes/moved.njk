@@ -1,0 +1,8 @@
+{% extends "studio.njk" %}
+{% block head %}<meta http-equiv="refresh" content="0; url={{ target | url }}">{% endblock %}
+{% block body %}
+<main id="main" class="notice wrap">
+  <h1>This page has moved.</h1>
+  <p><a class="btn" href="{{ target | url }}">Go to the new page</a></p>
+</main>
+{% endblock %}

@@ -2,7 +2,14 @@
 
 Public website for ReShaped. Hosted on GitHub Pages at [reshaped.studio](https://reshaped.studio/).
 
-The Eleventy project includes the product-design landing page, its illustrated coffee-ordering timeline, and three illustrative Design Plan example pages. About and How we work describe the same Design Plan-first engagement. Contact links open an email to hello@reshaped.studio. Deployment metadata uses the GitHub Pages URL; the custom domain is reshaped.studio.
+The landing page presents Reshaped Studio, a local agency for small businesses. It is built with Eleventy, plain CSS, and one small script.
+
+- **Services, prices, and booking:** edit `src/_data/studio.js`. Paste a calendar link into `bookingUrl` and every booking button uses it. While it is empty, the buttons open an email that is already started.
+- **Page copy:** `src/index.njk`.
+- **Hero:** `src/_includes/hero.njk` holds the four moments of the day. The art is in `src/img/studio/`, with a day and a night version of the street at three sizes.
+- **Font:** Gelasio, self-hosted under the SIL Open Font License.
+
+`/about/` and `/how-we-work/` redirect to the landing page. The three example Design Plans remain at their own addresses, but are not linked from the landing page and are marked `noindex`.
 
 Pushes to `main` deploy through GitHub Actions after content, interaction, link, and asset checks. The workflow also supports manual deployment. Pages must use GitHub Actions as its publishing source. The build reads the host and path prefix from `actions/configure-pages`, so it supports both the project URL and its configured custom domain.
 
@@ -18,7 +25,7 @@ This repo includes the shared [Many Hats](https://github.com/reshaped-studio/man
 
 ## Design Plan examples
 
-Edit `src/_data/designPlans.json` to maintain public project content. The shared template is `src/design-plans/example.njk`; wireframes are explicit SVG assets in `src/img/design-plans/`. Authoring notes are in `src/design-plans/README.md`. No private studio content is automatically included.
+Edit `src/_data/designPlans.json` to maintain the example plans. The shared template is `src/design-plans/example.njk`; wireframes are explicit SVG assets in `src/img/design-plans/`. Authoring notes are in `src/design-plans/README.md`. No private studio content is automatically included.
 
 ```
 npm run test:design-plans

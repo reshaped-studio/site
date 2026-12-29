@@ -14,14 +14,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/img": "img" });
+  eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
   // Brand-mark assets (favicon family) sit at the site root.
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/apple-touch-icon.png": "apple-touch-icon.png" });
 
-  // Make per-page nav-active checks easier in templates.
-  eleventyConfig.addFilter("isCurrent", function (pageUrl, candidate) {
-    return pageUrl === candidate;
-  });
+  eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
   return {
     dir: {

@@ -1,0 +1,38 @@
+{#
+  The hero follows one day on a main street. Dragging the slider moves the sun,
+  lights the shops, and shows a different moment for each part of the day.
+  Moments: `x` is the center of the shop on the illustration, in percent. The
+  phone layout pans to it. `at` is the slider position, `lift` the bubble height.
+#}
+{% set moments = [
+  { at: 4,  x: 27, lift: 31, time: "8:00 AM",  line: "A customer finds you before you unlock the door.", title: "New order", note: "Two birthday books, pickup at noon" },
+  { at: 36, x: 43, lift: 27, time: "1:00 PM",  line: "Bookings come in while your hands are full.",       title: "New booking", note: "Table for six, Friday at 7:00" },
+  { at: 68, x: 63, lift: 32, time: "6:00 PM",  line: "The paperwork is done when you are.",              title: "Invoice paid", note: "Saturday’s catering order" },
+  { at: 96, x: 82, lift: 22, time: "10:00 PM", line: "You’re closed. Your website isn’t.",               title: "New inquiry", note: "“Is June 12 open for a wedding?”" }
+] %}
+<section class="hero" id="top">
+  <div class="hero-dusk" aria-hidden="true"></div>
+  <div class="hero-night" aria-hidden="true"></div>
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1>Small business.<br>Big possibilities.</h1>
+    <p>Websites, booking tools, and custom software for local businesses in Powder Springs and across metro Atlanta.</p>
+    <div class="hero-actions"><a class="btn" href="#contact">Book a free consultation</a><a class="btn ghost" href="#work">See what we do</a></div>
+  </div>
+  <div class="street">
+    <div class="scene">
+      <img src="{{ '/img/studio/street-1600.webp' | url }}" srcset="{{ '/img/studio/street-1000.webp' | url }} 1000w, {{ '/img/studio/street-1600.webp' | url }} 1600w, {{ '/img/studio/street-2400.webp' | url }} 2400w" sizes="(max-width: 760px) 190vw, 100vw" width="2400" height="1185" fetchpriority="high" alt="A watercolor main street with a bookshop, diner, record store, market, and ballroom">
+      <div class="scene-dusk" aria-hidden="true"></div>
+      <img class="scene-night" data-srcset="{{ '/img/studio/street-night-1000.webp' | url }} 1000w, {{ '/img/studio/street-night-1600.webp' | url }} 1600w, {{ '/img/studio/street-night-2400.webp' | url }} 2400w" sizes="(max-width: 760px) 190vw, 100vw" width="2400" height="1185" alt="">
+    </div>
+    <div class="bubbles" aria-hidden="true">
+      {% for m in moments %}<div class="bubble{% if loop.first %} show{% endif %}" style="--x:{{ m.x }}%;--lift:{{ m.lift }}%"><b>{{ m.title }}</b><span>{{ m.note }}</span></div>{% endfor %}
+    </div>
+  </div>
+  <div class="day">
+    <p aria-live="polite"><b data-time>{{ moments[0].time }}</b> <span data-line>{{ moments[0].line }}</span></p>
+    <input type="range" id="day" min="0" max="100" step="1" value="4" hidden aria-label="Time of day" aria-valuetext="{{ moments[0].time }}">
+    <small hidden>Drag the sun through the day</small>
+  </div>
+  <script type="application/json" id="moments">{{ moments | dump | safe }}</script>
+</section>
