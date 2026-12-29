@@ -185,6 +185,6 @@ h2{font-size:clamp(2.3rem,4.8vw,4rem)}
 .street{margin-top:-25vw}
 .street img{width:100%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 @media (max-width:760px){
-  .street{margin-top:-42vw}
-  .street img{width:190vw;max-width:none;translate:-28vw 0}
+  .street{margin-top:-28vw}
+  .street img{width:136vw;max-width:none;translate:-20vw 0}
 }
