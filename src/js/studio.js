@@ -38,64 +38,6 @@
   wide.addEventListener('change', () => { if (wide.matches && !services.some(isOpen)) show(services[0]); });
   show(services.find((s) => '#' + s.id === location.hash) || services[0]);
 
-  // Hero: drag through one day on the street
-  const hero = document.querySelector('.hero');
-  const slider = document.getElementById('day');
-  const moments = JSON.parse(document.getElementById('moments').textContent);
-  const bubbles = [...hero.querySelectorAll('.bubble')];
-  const time = hero.querySelector('[data-time]');
-  const line = hero.querySelector('[data-line]');
-  const night = hero.querySelector('.scene-night');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const ramp = (v, from, to) => Math.min(1, Math.max(0, (v - from) / (to - from)));
-  let current = 0;
-  let frame = 0;
-  const loadNight = () => { if (night.dataset.srcset) { night.srcset = night.dataset.srcset; delete night.dataset.srcset; } };
-  const nearest = (v) => moments.reduce((best, m, i) => (Math.abs(m.at - v) < Math.abs(moments[best].at - v) ? i : best), 0);
-  const paint = (v) => {
-    const dark = ramp(v, 74, 90);
-    hero.style.setProperty('--day', v / 100);
-    hero.style.setProperty('--dusk', ramp(v, 46, 68) * (1 - dark));
-    hero.style.setProperty('--night', dark);
-    hero.classList.toggle('dark', dark > 0.5);
-    const i = nearest(v);
-    slider.setAttribute('aria-valuetext', `${moments[i].time}. ${moments[i].line}`);
-    if (i === current) return;
-    current = i;
-    hero.style.setProperty('--focus', moments[i].x);
-    bubbles.forEach((b, n) => b.classList.toggle('show', n === i));
-    time.textContent = moments[i].time;
-    line.textContent = moments[i].line;
-  };
-  // Settle on the closest moment when the visitor lets go.
-  const glide = (to) => {
-    cancelAnimationFrame(frame);
-    const from = Number(slider.value);
-    const start = performance.now();
-    const length = calm.matches ? 0 : 350;
-    const tick = (now) => {
-      const p = length ? Math.min(1, (now - start) / length) : 1;
-      const v = from + (to - from) * (1 - (1 - p) ** 3);
-      slider.value = v;
-      paint(v);
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-  };
-  slider.addEventListener('input', () => { cancelAnimationFrame(frame); loadNight(); paint(Number(slider.value)); });
-  slider.addEventListener('change', () => glide(moments[nearest(Number(slider.value))].at));
-  slider.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1, Home: -9, End: 9 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    loadNight();
-    glide(moments[Math.min(moments.length - 1, Math.max(0, current + step))].at);
-  });
-  slider.value = moments[0].at;
-  slider.hidden = false;
-  hero.querySelector('.day small').hidden = false;
-  if (document.readyState === 'complete') loadNight(); else addEventListener('load', loadNight);
-
   // Copy the email address
   const copy = document.querySelector('[data-copy]');
   if (copy && navigator.clipboard) {
