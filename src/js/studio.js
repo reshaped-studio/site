@@ -55,14 +55,49 @@
   new ResizeObserver(placeFolder).observe(box);
   show(services.find((s) => '#' + s.id === location.hash) || services[0]);
 
-  // Copy the email address
-  const copy = document.querySelector('[data-copy]');
-  if (copy && navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(copy.dataset.copy); copy.textContent = 'Copied'; }
-      catch { copy.textContent = 'Couldn’t copy'; }
-      setTimeout(() => { copy.textContent = 'Copy address'; }, 2500);
-    });
-  }
+  // Fetch every service picture as the section nears, so a new tab never opens blank.
+  new IntersectionObserver((seen, watch) => {
+    if (!seen.some((e) => e.isIntersecting)) return;
+    box.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+    watch.disconnect();
+  }, { rootMargin: '600px' }).observe(box);
+
+  // The four films play once when they come into view. A service name plays only its film.
+  const film = document.querySelector('.film video');
+  const play = document.querySelector('.play');
+  const parts = [...document.querySelectorAll('.parts button')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const from = (p) => +p.dataset.from;
+  let stopAt = Infinity;
+  const mark = (t) => {
+    const now = parts.findLast((p) => t >= from(p));
+    parts.forEach((p) => (p === now ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+  };
+  const label = () => { play.textContent = !film.paused ? 'Pause' : film.ended ? 'Play again' : 'Play'; };
+  const start = () => film.play().catch(label); // Low-power phones may refuse to autoplay.
+  film.controls = false;
+  play.hidden = false;
+  mark(0);
+  ['play', 'pause', 'ended'].forEach((e) => film.addEventListener(e, label));
+  film.addEventListener('timeupdate', () => {
+    mark(film.currentTime);
+    if (film.currentTime >= stopAt) { stopAt = Infinity; film.pause(); }
+  });
+  play.addEventListener('click', () => {
+    stopAt = Infinity;
+    if (film.paused) start(); else film.pause();
+  });
+  parts.forEach((p) => p.addEventListener('click', () => {
+    film.preload = 'auto';
+    film.currentTime = still.matches ? +p.dataset.to : from(p);
+    mark(from(p));
+    stopAt = +p.dataset.to;
+    if (still.matches) film.pause(); else start();
+    film.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'instant' : 'smooth' });
+  }));
+  new IntersectionObserver(([seen], watch) => {
+    if (!seen.isIntersecting) return;
+    watch.disconnect();
+    if (!still.matches && film.currentTime === 0) start();
+  }, { threshold: 0.6 }).observe(film);
 })();

@@ -7,7 +7,7 @@ The landing page presents Reshaped Studio, a local agency for small businesses. 
 - **Services, prices, and booking:** edit `src/_data/studio.js`. Paste a calendar link into `bookingUrl` and every booking button uses it. While it is empty, the buttons open an email that is already started.
 - **Page copy:** `src/index.njk`.
 - **Hero:** `src/_includes/hero.njk`. The street art is in `src/img/studio/` at three sizes.
-- **Font:** Gelasio, self-hosted under the SIL Open Font License.
+- **Font:** Inter, self-hosted under the SIL Open Font License.
 
 `/about/` and `/how-we-work/` redirect to the landing page. The three example Design Plans remain at their own addresses, but are not linked from the landing page and are marked `noindex`.
 

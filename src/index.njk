@@ -31,7 +31,7 @@ eleventyExcludeFromCollections: true
     <a class="logo" href="#top" aria-label="Reshaped Studio, top of page"><b>reshaped<i>.</i></b><span>studio</span></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
     <nav id="nav" aria-label="Main">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#about">About</a>
+      <a href="#work">Examples</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#about">About</a>
     </nav>
     <a class="btn small" href="#contact">Book a call</a>
   </div>
@@ -39,58 +39,30 @@ eleventyExcludeFromCollections: true
 <main id="main">
   {% include "hero.njk" %}
 
-  <section class="creds" aria-label="Experience">
-    <div class="wrap">
-      <p>Led by Aaron Benjamin, a product designer with 15+ years of experience at</p>
-      <ul>{% for e in studio.employers %}<li>{{ e }}</li>{% endfor %}</ul>
-    </div>
-  </section>
+  <p class="creds"><span>Led by Aaron Benjamin, a product designer who has worked at {% for e in studio.employers %}{% if loop.last %}and {% endif %}<b>{{ e }}</b>{% if not loop.last %}, {% endif %}{% endfor %}.</span></p>
 
-  <section id="work" class="wrap band">
-    <header class="head"><h2>See what’s possible.</h2><p>Three examples of what we could build for a local business. The businesses are made up.</p></header>
-    <div class="ideas">
-      <article class="idea site">
-        <h3>Turn visitors into customers.</h3>
-        <p>Show your best work, and let people ask for an estimate in a minute.</p>
-        <div class="stage" role="img" aria-label="Example website for a landscaping company, with a new project inquiry arriving">
-          <div class="card browser">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <div class="bar"><b>Riverbend</b><span>Our work</span><span>Services</span></div>
-            <img src="{{ '/img/studio/garden.webp' | url }}" width="460" height="254" alt="" loading="lazy">
-            <div class="pitch"><strong>Landscape design for Georgia homes.</strong><span class="fake">Request an estimate</span></div>
-          </div>
-          <div class="card note"><b>New project inquiry</b><span>Stone walkway and native plants</span></div>
-        </div>
-      </article>
-      <article class="idea booking">
-        <h3>Get booked while you’re busy.</h3>
-        <p>Customers pick an open time. You skip the phone tag.</p>
-        <div class="stage" role="img" aria-label="Example booking page with Friday at 2 PM chosen and confirmed">
-          <div class="card">
-            <b>Book a session</b>
-            <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span class="on">Fri</span></div>
-            <div class="times"><span>9:00</span><span>11:30</span><span class="on">2:00</span><span>4:30</span></div>
-          </div>
-          <div class="card note ok"><b>You’re booked</b><span>Friday at 2:00 PM</span></div>
-        </div>
-      </article>
-      <article class="idea jobs">
-        <h3>Make the workday easier.</h3>
-        <p>Finish the job and send the invoice from the same place.</p>
-        <div class="stage" role="img" aria-label="Example job checklist with every step done and the invoice sent">
-          <div class="card">
-            <b>Oakwood Drive patio</b>
-            <ul class="ticks"><li>Site prep</li><li>Walkway and stonework</li><li>Final walkthrough</li></ul>
-          </div>
-          <div class="card note ok"><b>Invoice sent</b><span>$3,450.00</span></div>
-        </div>
-      </article>
+  <section id="work" class="band tint">
+    <div class="wrap story">
+      <div class="lead">
+        <h2>See what’s possible.</h2>
+        <p>Four short examples, one for each service. The businesses are made up.</p>
+      </div>
+      <div class="film">
+        <video src="{{ '/img/studio/services.mp4' | url }}" poster="{{ '/img/studio/services.jpg' | url }}" width="960" height="1280" muted playsinline controls preload="none" aria-label="Four short silent films. A florist’s cramped page becomes easy to read, and a customer calls. A dog groomer’s bookings, reminders, and review requests send themselves. A landscaper’s project photos bring in an estimate request. A carpenter’s texts, notes, and spreadsheet become one job, and the invoice is sent."></video>
+        <button type="button" class="play" hidden>Play</button>
+      </div>
+      <ul class="parts">
+        <li><button type="button" data-from="0" data-to="9.7"><b>Website tune-up</b> <span>Turn visitors into calls.</span></button></li>
+        <li><button type="button" data-from="10.13" data-to="19.5"><b>Business automation</b> <span>Get booked while you’re busy.</span></button></li>
+        <li><button type="button" data-from="19.93" data-to="29.8"><b>Website design &amp; development</b> <span>Let your work do the selling.</span></button></li>
+        <li><button type="button" data-from="30.23" data-to="37.6"><b>Custom software</b> <span>Run every job from one place.</span></button></li>
+      </ul>
     </div>
   </section>
 
   <section id="services" class="band">
     <div class="wrap">
-      <header class="head"><h2>Practical help, with prices up front.</h2><p>Starting prices for each kind of project. Your quote depends on what you need.</p></header>
+      <header class="head"><h2>Practical help, with prices up front.</h2><p>These are starting prices. Your quote depends on what you need.</p></header>
       <div class="services">
         {% for s in studio.services %}
         <div class="service" id="{{ s.id }}">
@@ -98,9 +70,7 @@ eleventyExcludeFromCollections: true
           <div class="panel" id="{{ s.id }}-panel" role="group" aria-labelledby="{{ s.id }}-tab">
             <div class="offer">
               <p class="price"><span>Starts at</span> {{ s.priceText }}<small>/project</small></p>
-              <p class="gets">{{ s.gets }}</p>
-              <p class="fit">A good fit when:</p>
-              <ul>{% for f in s.fits %}<li>{{ f }}</li>{% endfor %}</ul>
+              <ul>{% for g in s.gets %}<li>{{ g }}</li>{% endfor %}</ul>
               <a class="btn" href="{{ s.book }}"{{ external | safe }}>Book a free consultation</a>
             </div>
             <img src="{{ ('/img/studio/' + s.image + '.webp') | url }}" width="1170" height="704" alt="{{ s.alt }}" loading="lazy">
@@ -113,11 +83,11 @@ eleventyExcludeFromCollections: true
   </section>
 
   <section id="process" class="wrap band">
-    <header class="head"><h2>Simple, honest collaboration.</h2></header>
+    <header class="head"><h2>How we work.</h2></header>
     <ol class="steps">
-      <li><img src="{{ '/img/studio/step-talk.webp' | url }}" width="600" height="508" alt="Two people talking over coffee" loading="lazy"><h3>We talk.</h3><p>We learn about your business and what could work better. The first call is free and takes 30 minutes.</p></li>
-      <li><img src="{{ '/img/studio/step-make.webp' | url }}" width="600" height="488" alt="A desk with sketches and a laptop" loading="lazy"><h3>We make.</h3><p>We design and build a thoughtful solution around your needs.</p></li>
-      <li><img src="{{ '/img/studio/step-grow.webp' | url }}" width="600" height="544" alt="A local shop, open for the day" loading="lazy"><h3>You grow.</h3><p>You have better tools to run your business.</p></li>
+      <li><img src="{{ '/img/studio/step-talk.webp' | url }}" width="600" height="508" alt="Two people talking over coffee" loading="lazy"><h3>We talk.</h3><p>Tell us about your business and what could work better. The first call is free.</p></li>
+      <li><img src="{{ '/img/studio/step-make.webp' | url }}" width="600" height="488" alt="A desk with sketches and a laptop" loading="lazy"><h3>We make.</h3><p>We design and build it around the way you work.</p></li>
+      <li><img src="{{ '/img/studio/step-grow.webp' | url }}" width="600" height="544" alt="A local shop, open for the day" loading="lazy"><h3>You grow.</h3><p>Your new site or tool goes to work, and you get back to yours.</p></li>
     </ol>
   </section>
 
@@ -125,11 +95,10 @@ eleventyExcludeFromCollections: true
     <div class="wrap about">
       <div>
         <h2>Hi, I’m Aaron.</h2>
-        <p>I’ve spent 15+ years designing digital products at Amazon, Indeed, Redfin, and The Home Depot. Now I work directly with local business owners.</p>
-        <p>Small businesses deserve the same quality of design and technology that larger companies rely on, with personal attention and no corporate overhead.</p>
-        <p class="place"><b>Powder Springs, Georgia</b><br>Working with small businesses across metro Atlanta</p>
+        <p>I spent 15+ years designing digital products for some of the biggest companies around. Now I work directly with local business owners.</p>
+        <p>You deserve the same quality of design they get, without the corporate overhead.</p>
       </div>
-      <figure><img src="{{ '/img/studio/aaron.webp' | url }}" width="920" height="988" alt="Illustrated portrait of Aaron, smiling, in glasses and a denim jacket" loading="lazy"><figcaption>Aaron Benjamin, founder and designer</figcaption></figure>
+      <figure><img src="{{ '/img/studio/aaron.webp' | url }}" width="920" height="988" alt="Illustrated portrait of Aaron, smiling, in glasses and a denim jacket" loading="lazy"></figure>
     </div>
   </section>
 
@@ -138,9 +107,9 @@ eleventyExcludeFromCollections: true
     <div class="wrap">
       <div>
         <h2>Good things start with a conversation.</h2>
-        <p>Book a free 30-minute call. We’ll talk through your goals, share ideas, and see if we’re a good fit.</p>
+        <p>Book a free 30-minute call. We’ll talk through your goals and see if we’re a good fit.</p>
         <p><a class="btn light" href="{{ studio.book }}"{{ external | safe }}>Book a free consultation</a></p>
-        <p class="mail">Or write to <a href="mailto:{{ studio.email }}">{{ studio.email }}</a> <button type="button" data-copy="{{ studio.email }}" hidden>Copy address</button></p>
+        <p class="mail">Or write to <a href="mailto:{{ studio.email }}">{{ studio.email }}</a></p>
       </div>
     </div>
   </section>
@@ -149,7 +118,7 @@ eleventyExcludeFromCollections: true
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Reshaped Studio, top of page"><b>reshaped<i>.</i></b><span>studio</span></a>
     <p>Powder Springs, Georgia<br>© {{ "" | year }} Reshaped Studio</p>
-    <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#about">About</a><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></nav>
+    <nav aria-label="Footer"><a href="#work">Examples</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#about">About</a><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></nav>
   </div>
 </footer>
 {% endblock %}
